@@ -76,7 +76,7 @@ export const PROFILE = {
   },
   resume: {
     heading: 'My Resume',
-    pdfPath: '/resume.pdf',
+    pdfPath: `${import.meta.env.BASE_URL}resume.pdf`,
     downloadFilename: 'Ananya_Singhal_Resume.pdf',
     lastUpdated: 'December 2026',
     statusNote:

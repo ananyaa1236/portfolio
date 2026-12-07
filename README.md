@@ -111,12 +111,20 @@ git remote add origin https://github.com/ananyaa1236/ananya-singhal-portfolio.gi
 git push -u origin main
 ```
 
-### 2. Deploy on Vercel
+### 2. Deploy on GitHub Pages (`https://ananyaa1236.github.io/portfolio/`)
+
+This project is pre-configured with `base: '/portfolio/'` in `vite.config.js` and a `deploy` script using `gh-pages`.
+
+1. Push your `main` branch to `https://github.com/ananyaa1236/portfolio`.
+2. Build and publish the `dist/` folder to the `gh-pages` branch:
+   ```bash
+   npm run deploy
+   ```
+3. In your repository **Settings → Pages**, set **Source** to **Deploy from a branch**, select **`gh-pages`** and **`/ (root)`**, and click **Save**.
+
+### 3. Deploy on Vercel (Alternative)
 
 1. Sign in to [Vercel](https://vercel.com) with your GitHub account.
 2. Click **Add New → Project** and select your repository.
-3. Confirm the build settings (Vercel detects Vite automatically):
-   - **Framework Preset:** `Vite`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Click **Deploy**. Every subsequent `git push` to `main` will trigger an automatic deployment.
+3. If deploying at Vercel's root domain (`/`), remove `base: '/portfolio/'` from `vite.config.js`.
+4. Confirm the build settings (`Vite`, Build Command `npm run build`, Output Directory `dist`) and click **Deploy**.
